@@ -1,0 +1,1587 @@
+{
+  "namespace": "MercadoPago",
+  "module": "Mercado Pago",
+  "records": [
+    "WebhookNotification"
+  ],
+  "steps": {
+    "/checkout/preferences/{id}": "preference",
+    "/v1/payments/{id}": "payment",
+    "/merchant_orders/{id}": "merchantOrder",
+    "/stores/{id}": "store",
+    "/users/{user_id}/stores/{id}": "store",
+    "/authorized_payments/{id}": "authorizedPayment",
+    "/v1/chargebacks/{id}": "chargeback",
+    "/v1/card_tokens/{id}": "cardToken",
+    "/v1/transaction-intents/{id}": "transactionIntent",
+    "/preapproval/{id}": "subscription",
+    "/preapproval_plan/{id}": "subscriptionPlan",
+    "/point/integration-api/devices/{deviceid}": "device",
+    "/point/integration-api/devices/{deviceid}/payment-intents/{paymentintentid}": "paymentIntent",
+    "/point/integration-api/devices/{deviceid}/refund/{refundintentid}": "refundIntent",
+    "/point/integration-api/payment-intents/{paymentintentid}": "paymentIntent",
+    "/point/integration-api/refund/{refundintentid}": "refundIntent",
+    "/post-purchase/v1/claims/{claim_id}/attachments/{fileName}": "attachment"
+  },
+  "operations": {
+    "PUT /checkout/preferences/{id}": "update",
+    "PUT /merchant_orders/{id}": "update",
+    "PUT /pos/{id}": "update",
+    "PUT /preapproval/{id}": "update",
+    "PUT /preapproval_plan/{id}": "update",
+    "PUT /users/{user_id}/stores/{id}": "update",
+    "PUT /v1/account/release_report/config": "update",
+    "PUT /v1/account/settlement_report/config": "update",
+    "PUT /v1/advanced_payments/{advanced_payment_id}": "update",
+    "PUT /v1/chargebacks/{id}": "update",
+    "PUT /v1/customers/{customer_id}/addresses/{address_id}": "update",
+    "PUT /v1/customers/{customer_id}/cards/{card_id}": "update",
+    "PUT /v1/customers/{customer_id}": "update",
+    "PUT /v1/orders/{order_id}/transactions/{transaction_id}": "update",
+    "PUT /v1/payments/{id}": "update",
+    "PUT /checkout/preferences/{id}/expire": "create",
+    "PUT /v1/payouts/{payout_id}/transactions/{transaction_id}/cancel": "create",
+    "PUT /v1/payments/{id}/cancellations": "create",
+    "PUT /mpmobile/instore/qr/{user_id}/{external_id}": "create",
+    "PUT /instore/qr/seller/collectors/{user_id}/stores/{external_store_id}/pos/{external_pos_id}/orders": "create",
+    "PUT /instore/orders/qr/seller/collectors/{user_id}/pos/{external_pos_id}/qrs": "createDynamic"
+  },
+  "decimals": [
+    "/paths/~1preapproval~1search/get/parameters/4/schema",
+    "/paths/~1v1~1chargebacks~1{id}/get/responses/200/content/application~1json/schema/properties/amount",
+    "/paths/~1v1~1payment_methods/get/responses/200/content/application~1json/schema/items/properties/min_allowed_amount",
+    "/paths/~1v1~1payment_methods/get/responses/200/content/application~1json/schema/items/properties/max_allowed_amount",
+    "/paths/~1v1~1payment_methods~1installments/get/parameters/1/schema",
+    "/paths/~1v1~1payment_methods~1installments/get/responses/200/content/application~1json/schema/items/properties/payer_costs/items/properties/installment_rate",
+    "/paths/~1v1~1payment_methods~1installments/get/responses/200/content/application~1json/schema/items/properties/payer_costs/items/properties/discount_rate",
+    "/paths/~1v1~1payment_methods~1installments/get/responses/200/content/application~1json/schema/items/properties/payer_costs/items/properties/reimbursement_rate",
+    "/paths/~1v1~1payment_methods~1installments/get/responses/200/content/application~1json/schema/items/properties/payer_costs/items/properties/total_amount",
+    "/paths/~1v1~1payment_methods~1installments/get/responses/200/content/application~1json/schema/items/properties/payer_costs/items/properties/installment_amount",
+    "/paths/~1v2~1wallet_connect~1agreements/post/requestBody/content/application~1json/schema/properties/agreement_data/properties/validation_amount",
+    "/paths/~1v2~1wallet_connect~1agreements~1{agreement_id}/get/responses/200/content/application~1json/schema/properties/agreement_data/properties/validation_amount",
+    "/paths/~1v1~1payouts/post/requestBody/content/application~1json/schema/properties/transactions/items/properties/amount",
+    "/paths/~1v1~1transaction-intents~1process/post/requestBody/content/application~1json/schema/properties/transaction/properties/amount",
+    "/paths/~1point~1integration-api~1devices~1{deviceid}~1refund/post/requestBody/content/application~1json/schema/properties/amount",
+    "/paths/~1point~1integration-api~1refund~1{refundintentid}/get/responses/200/content/application~1json/schema/properties/amount",
+    "/paths/~1v1~1advanced_payments/post/requestBody/content/application~1json/schema/properties/wallet_payment/properties/transaction_amount",
+    "/paths/~1v1~1advanced_payments~1{advanced_payment_id}/put/requestBody/content/application~1json/schema/properties/wallet_payment/properties/transaction_amount",
+    "/paths/~1v2~1wallet_connect~1discounts/post/requestBody/content/application~1json/schema/properties/amount",
+    "/paths/~1v2~1wallet_connect~1discounts/post/responses/200/content/application~1json/schema/properties/transaction_amount",
+    "/paths/~1v2~1wallet_connect~1discounts/post/responses/200/content/application~1json/schema/properties/discount/properties/amount",
+    "/components/schemas/PreferenceRequest/properties/marketplace_fee",
+    "/components/schemas/PreferenceItem/properties/unit_price",
+    "/components/schemas/PreferenceShipments/properties/cost",
+    "/components/schemas/Preference/properties/total_amount",
+    "/components/schemas/Preference/properties/marketplace_fee",
+    "/components/schemas/MediationResolution/properties/amount",
+    "/components/schemas/PaymentRequest/properties/transaction_amount",
+    "/components/schemas/PaymentRequest/properties/application_fee",
+    "/components/schemas/PaymentRequest/properties/coupon_amount",
+    "/components/schemas/PaymentItem/properties/unit_price",
+    "/components/schemas/Payment/properties/transaction_amount",
+    "/components/schemas/Payment/properties/transaction_amount_refunded",
+    "/components/schemas/Payment/properties/coupon_amount",
+    "/components/schemas/Payment/properties/transaction_details/properties/net_received_amount",
+    "/components/schemas/Payment/properties/transaction_details/properties/total_paid_amount",
+    "/components/schemas/Payment/properties/transaction_details/properties/overpaid_amount",
+    "/components/schemas/Payment/properties/transaction_details/properties/installment_amount",
+    "/components/schemas/Refund/properties/amount",
+    "/components/schemas/Refund/properties/adjustment_amount",
+    "/components/schemas/RefundRequest/properties/amount",
+    "/components/schemas/AutoRecurring/properties/transaction_amount",
+    "/components/schemas/Subscription/properties/summarized/properties/charged_amount",
+    "/components/schemas/Subscription/properties/summarized/properties/pending_charge_amount",
+    "/components/schemas/AuthorizedPayment/properties/transaction_amount",
+    "/components/schemas/MerchantOrder/properties/payments/items/properties/transaction_amount",
+    "/components/schemas/MerchantOrder/properties/payments/items/properties/total_paid_amount",
+    "/components/schemas/MerchantOrder/properties/payments/items/properties/shipping_cost",
+    "/components/schemas/MerchantOrder/properties/total_amount",
+    "/components/schemas/MerchantOrder/properties/paid_amount",
+    "/components/schemas/MerchantOrder/properties/refunded_amount",
+    "/components/schemas/MerchantOrder/properties/shipping_cost",
+    "/components/schemas/OrderItem/properties/unit_price",
+    "/components/schemas/PaymentUpdateRequest/properties/transaction_amount",
+    "/components/schemas/AdvancedPayment/properties/wallet_payment/properties/transaction_amount"
+  ],
+  "corrections": {
+    "paths": {
+      "/v1/orders/{id}": null,
+      "/v1/customers/{id}": null,
+      "/v1/customers/{customer_id}/cards/{id}": null,
+      "/v1/customers/{id}/delete": null,
+      "/authorized_payments": null,
+      "/checkout/preferences/{id}/expire": {
+        "put": {
+          "tags": [
+            "Preferences"
+          ],
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "description": "Preference ID",
+              "required": true,
+              "style": "simple",
+              "explode": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "operationId": "expirePreference"
+        }
+      },
+      "/v1/payments": {
+        "post": {
+          "parameters": [
+            {
+              "name": "X-Idempotency-Key",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "description": "Unique key per payment attempt. If you retry with the same key and the original payment was processed, MP returns the original result without creating a duplicate."
+            }
+          ]
+        }
+      },
+      "/v1/payments/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/payments/{id}/refunds": {
+        "post": {
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              },
+              "description": "Payment ID to refund"
+            },
+            {
+              "name": "X-Idempotency-Key",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/Refund"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": null,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Refund"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/payments/{id}/refunds/{refund_id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/Refund"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/orders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/checkout/preferences/search": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "next_offset": {
+                        "type": "integer"
+                      },
+                      "total": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/v1/customers/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/preapproval_plan/search": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SubscriptionPlanSearchResult"
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/preapproval/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/merchant_orders": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": null,
+                  "properties": null,
+                  "$ref": "#/components/schemas/MerchantOrderRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/MerchantOrder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/merchant_orders/{id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/MerchantOrder"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": null,
+                  "properties": null,
+                  "$ref": "#/components/schemas/MerchantOrderRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MerchantOrder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/merchant_orders/search": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/MerchantOrderSearchResult"
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/oauth/token": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "client_secret": {
+                      "x-sensitive": true
+                    },
+                    "code": {
+                      "x-sensitive": true
+                    },
+                    "code_verifier": {
+                      "x-sensitive": true
+                    },
+                    "refresh_token": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "access_token": {
+                        "x-sensitive": true
+                      },
+                      "refresh_token": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v2/wallet_connect/agreements/{agreement_id}/payer_token": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "x-sensitive": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "payer_token": {
+                        "x-sensitive": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/payouts": {
+        "post": {
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "The description states no body."
+                  }
+                }
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "X-Idempotency-Key",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "description": "Unique key per order creation attempt. Prevents duplicate orders on retry."
+            }
+          ]
+        }
+      },
+      "/v1/payouts/{payout_id}/transactions": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "The description states no body."
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/v1/transaction-intents/process": {
+        "post": {
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "The description states no body."
+                  }
+                }
+              }
+            }
+          },
+          "parameters": [
+            {
+              "name": "X-Idempotency-Key",
+              "in": "header",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "description": "Unique key per order creation attempt. Prevents duplicate orders on retry."
+            }
+          ]
+        }
+      },
+      "/v1/transaction-intents/{id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "The description states no body."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/point/integration-api/devices": {
+        "get": {
+          "deprecated": true,
+          "x-lists": true
+        }
+      },
+      "/point/integration-api/devices/{deviceid}/payment-intents": {
+        "post": {
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/PointPaymentIntent"
+                  }
+                }
+              }
+            }
+          },
+          "deprecated": true
+        }
+      },
+      "/point/integration-api/devices/{deviceid}/payment-intents/{paymentintentid}": {
+        "delete": {
+          "deprecated": true
+        }
+      },
+      "/point/integration-api/payment-intents/{paymentintentid}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PointPaymentIntent"
+                  }
+                }
+              }
+            }
+          },
+          "deprecated": true
+        }
+      },
+      "/instore/qr/seller/collectors/{user_id}/pos/{external_pos_id}/orders": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "The description states no body."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/pos": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/users/{user_id}/pos": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "description": "The description states no body."
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/terminals/v1/list": {
+        "get": {
+          "x-lists": false
+        }
+      },
+      "/users/{user_id}/stores/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/post-purchase/v1/claims/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/account/release_report": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/account/release_report/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/account/release_report/list": {
+        "get": {
+          "x-lists": false
+        }
+      },
+      "/v1/account/settlement_report": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/account/settlement_report/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/account/settlement_report/list": {
+        "get": {
+          "x-lists": false
+        }
+      },
+      "/v1/advanced_payments": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "payer": {
+                      "properties": {
+                        "token": {
+                          "x-sensitive": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/AdvancedPayment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/advanced_payments/{advanced_payment_id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/AdvancedPayment"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "properties": null,
+                    "$ref": "#/components/schemas/AdvancedPayment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/authorized_payments/search": {
+        "get": {
+          "operationId": "searchAuthorizedPayments",
+          "summary": "Search subscription invoices",
+          "description": "Search billing invoices generated by subscriptions.",
+          "tags": [
+            "Invoices"
+          ],
+          "parameters": [
+            {
+              "name": "preapproval_id",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "payment_id",
+              "in": "query",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "payer_id",
+              "in": "query",
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "status",
+              "in": "query",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "scheduled",
+                  "processed",
+                  "recycling",
+                  "cancelled"
+                ]
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "default": 30
+              }
+            },
+            {
+              "name": "offset",
+              "in": "query",
+              "schema": {
+                "type": "integer",
+                "default": 0
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Search results",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AuthorizedPaymentSearchResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "500": {
+              "description": "Internal server error"
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/v1/orders/{order_id}": {
+        "get": {
+          "operationId": "getOrder",
+          "summary": "Get order by ID",
+          "description": "Returns all order information for the given order ID.",
+          "tags": [
+            "Orders"
+          ],
+          "parameters": [
+            {
+              "name": "order_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "description": "Order ID"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Order found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            }
+          }
+        }
+      },
+      "/v1/customers/{customer_id}": {
+        "get": {
+          "operationId": "getCustomer",
+          "summary": "Get customer by ID",
+          "tags": [
+            "Customers"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "customer_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Customer found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Customer"
+                  }
+                }
+              }
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            }
+          }
+        },
+        "put": {
+          "operationId": "updateCustomer",
+          "summary": "Update a customer",
+          "tags": [
+            "Customers"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "customer_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Customer updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Customer"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            }
+          }
+        },
+        "delete": {
+          "operationId": "deleteCustomer",
+          "summary": "Delete a customer",
+          "description": "Permanently deletes a customer profile. This action cannot be undone. Saved cards associated with the customer will also be removed.",
+          "tags": [
+            "Customers"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "customer_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "description": "Customer ID to delete"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Customer deleted",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Customer"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            }
+          }
+        }
+      },
+      "/v1/customers/{customer_id}/cards/{card_id}": {
+        "get": {
+          "operationId": "getCard",
+          "summary": "Get a saved card",
+          "tags": [
+            "Cards"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "customer_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "card_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Card found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            }
+          }
+        },
+        "put": {
+          "operationId": "updateCard",
+          "summary": "Update a saved card",
+          "tags": [
+            "Cards"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "customer_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "card_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateCardRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Card updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            }
+          }
+        },
+        "delete": {
+          "operationId": "deleteCard",
+          "summary": "Delete a saved card",
+          "tags": [
+            "Cards"
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "customer_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "card_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Card deleted",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Card"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequest"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "SaveCardRequest": {
+          "properties": {
+            "token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "CardTokenRequest": {
+          "properties": {
+            "card_number": {
+              "x-sensitive": true
+            },
+            "security_code": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "CardToken": {
+          "properties": {
+            "id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "PaymentRequest": {
+          "properties": {
+            "token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "PaymentPayer": {
+          "properties": {
+            "first_name": {
+              "type": "string"
+            },
+            "last_name": {
+              "type": "string"
+            },
+            "phone": {
+              "$ref": "#/components/schemas/Phone"
+            },
+            "address": {
+              "$ref": "#/components/schemas/Address"
+            }
+          }
+        },
+        "Refund": {
+          "properties": {
+            "metadata": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "unique_sequence_number": {
+              "type": "string"
+            },
+            "adjustment_amount": {
+              "type": "number",
+              "format": "float",
+              "nullable": true
+            },
+            "reason": {
+              "type": "string",
+              "nullable": true
+            },
+            "label": {
+              "type": "string",
+              "nullable": true
+            },
+            "partition_details": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "SubscriptionRequest": {
+          "properties": {
+            "card_token_id": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "MerchantOrder": {
+          "properties": {
+            "order_status": {
+              "type": "string",
+              "enum": [
+                "payment_required",
+                "payment_in_process",
+                "paid",
+                "partially_paid",
+                "partially_refunded",
+                "pending_cancel",
+                "cancelled",
+                "refunded"
+              ]
+            },
+            "marketplace": {
+              "type": "string"
+            },
+            "application_id": {
+              "type": "string"
+            },
+            "site_id": {
+              "type": "string",
+              "enum": [
+                "MLA",
+                "MLB",
+                "MLM",
+                "MLC",
+                "MCO",
+                "MPE",
+                "MLU"
+              ]
+            },
+            "sponsor_id": {
+              "type": "integer"
+            },
+            "collector": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "nickname": {
+                  "type": "string"
+                }
+              }
+            },
+            "payer": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "nickname": {
+                  "type": "string"
+                }
+              }
+            },
+            "shipments": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "payouts": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "additional_info": {
+              "type": "string"
+            },
+            "shipping_cost": {
+              "type": "number",
+              "format": "float"
+            },
+            "canceled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "OrderRequest": {
+          "required": [
+            "type",
+            "total_amount",
+            "payer"
+          ],
+          "properties": {
+            "total_amount": {
+              "format": "decimal"
+            }
+          }
+        },
+        "OrderPayment": {
+          "properties": {
+            "amount": {
+              "format": "decimal"
+            }
+          }
+        },
+        "OrderPaymentMethod": {
+          "properties": {
+            "token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "Order": {
+          "properties": {
+            "total_amount": {
+              "format": "decimal"
+            },
+            "total_paid_amount": {
+              "format": "decimal"
+            },
+            "client_token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "OrderTransactionPayment": {
+          "properties": {
+            "amount": {
+              "format": "decimal"
+            },
+            "paid_amount": {
+              "format": "decimal"
+            },
+            "payment_method": {
+              "properties": {
+                "token": {
+                  "x-sensitive": true
+                }
+              }
+            }
+          }
+        },
+        "OrderRefundRequest": {
+          "properties": {
+            "transactions": {
+              "items": {
+                "properties": {
+                  "amount": {
+                    "format": "decimal"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "SubscriptionUpdateRequest": {
+          "properties": {
+            "card_token_id": {
+              "x-sensitive": true
+            },
+            "card_token_id_secondary": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "MerchantOrderRequest": {
+          "type": "object",
+          "properties": {
+            "external_reference": {
+              "type": "string"
+            },
+            "preference_id": {
+              "type": "string"
+            },
+            "marketplace": {
+              "type": "string"
+            },
+            "notification_url": {
+              "type": "string",
+              "format": "uri",
+              "deprecated": true
+            },
+            "sponsor_id": {
+              "type": "integer"
+            },
+            "payer": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                }
+              }
+            },
+            "site_id": {
+              "type": "string",
+              "enum": [
+                "MLA",
+                "MLB",
+                "MLM",
+                "MLC",
+                "MCO",
+                "MPE",
+                "MLU"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "additional_info": {
+              "type": "string"
+            },
+            "application_id": {
+              "type": "string"
+            }
+          }
+        },
+        "MerchantOrderSearchResult": {
+          "type": "object",
+          "properties": {
+            "elements": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/MerchantOrder"
+              }
+            },
+            "next_offset": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "SubscriptionPlanSearchResult": {
+          "type": "object",
+          "properties": {
+            "paging": {
+              "$ref": "#/components/schemas/Pagination"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SubscriptionPlan"
+              }
+            }
+          }
+        },
+        "AdvancedPayment": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "payments": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "wallet_payment": {
+              "type": "object",
+              "properties": {
+                "transaction_amount": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "external_reference": {
+                  "type": "string"
+                }
+              }
+            },
+            "disbursements": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "payer": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string",
+                  "x-sensitive": true
+                },
+                "type_token": {
+                  "type": "string"
+                }
+              }
+            },
+            "site_id": {
+              "type": "string"
+            },
+            "binary_mode": {
+              "type": "boolean"
+            },
+            "date_created": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "date_last_updated": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "PointPaymentIntent": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "open",
+                "on_terminal",
+                "processing",
+                "processed",
+                "abandoned",
+                "cancelled",
+                "error"
+              ]
+            },
+            "state": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
