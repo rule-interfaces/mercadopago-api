@@ -72,7 +72,10 @@ extension MercadoPago.Webhook.Signature: LosslessStringConvertible {
     public init?(_ description: String) {
         var ts: String?
         var v1: String?
-        for part in description.split(separator: ",") {
+        var rest = description[...]
+        while !rest.isEmpty {
+            let part = rest.prefix { $0 != "," }
+            rest = rest[part.endIndex...].dropFirst()
             guard let equals = part.firstIndex(of: "=") else { continue }
             let value = Self.trimmed(part[part.index(after: equals)...])
             switch Self.trimmed(part[..<equals]) {
