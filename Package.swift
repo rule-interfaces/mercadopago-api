@@ -97,7 +97,6 @@ let package = Package(
                 .product(name: "Form IETF RFC 4122", package: "form"),
                 .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
                 .product(name: "JSON IETF RFC 9562", package: "json"),
                 .product(name: "JSON Macros", package: "json"),

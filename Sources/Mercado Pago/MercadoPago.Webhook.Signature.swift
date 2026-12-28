@@ -1,6 +1,4 @@
-import Byte
 import IETF_RFC_2104
-import IETF_RFC_4648
 public import IETF_RFC_9110
 import NIST_FIPS_180
 public import Time
@@ -36,11 +34,10 @@ extension MercadoPago.Webhook.Signature {
     }
 
     public func signs(_ id: String, request: String, secret: MercadoPago.Webhook.Secret) -> Bool {
-        guard let code = IETF.RFC.`4648`.Base16.decode(v1, prefix: .rejected) else { return false }
-        let bytes = code.map(\.bitPattern)
-        let asSent = Self.hmac(of: id, request: request, ts: ts, secret: secret).verify(bytes.span)
-        let inLowercase = Self.hmac(of: id.lowercased(), request: request, ts: ts, secret: secret).verify(bytes.span)
-        return asSent || inLowercase
+        guard let code = NIST.FIPS.`180`.Digest(hex: v1) else { return false }
+        if Self.hmac(of: id, request: request, ts: ts, secret: secret).finalize() == code { return true }
+        let lowercase = id.lowercased()
+        return lowercase != id && Self.hmac(of: lowercase, request: request, ts: ts, secret: secret).finalize() == code
     }
 
     public var moment: Time.Instant? {
@@ -60,26 +57,52 @@ extension MercadoPago.Webhook.Signature {
         secret: MercadoPago.Webhook.Secret
     ) -> IETF.RFC.`2104`.HMAC.SHA256 {
         var hmac = IETF.RFC.`2104`.HMAC.SHA256(key: secret.text.utf8.span)
-        let signed = "id:\(id);request-id:\(request);ts:\(ts);"
-        hmac.update(signed.utf8.span)
+        hmac.update("id:".utf8.span)
+        hmac.update(id.utf8.span)
+        hmac.update(";request-id:".utf8.span)
+        hmac.update(request.utf8.span)
+        hmac.update(";ts:".utf8.span)
+        hmac.update(ts.utf8.span)
+        hmac.update(";".utf8.span)
         return hmac
     }
 }
 
 extension MercadoPago.Webhook.Signature: LosslessStringConvertible {
     public init?(_ description: String) {
-        var values: [String: String] = [:]
-        let trimmed = { (text: Substring) in String(text.filter { $0 != " " && $0 != "\t" }) }
+        var ts: String?
+        var v1: String?
         for part in description.split(separator: ",") {
             guard let equals = part.firstIndex(of: "=") else { continue }
-            let name = trimmed(part[..<equals]).lowercased()
-            guard name == "ts" || name == "v1" else { continue }
-            guard values[name] == nil else { return nil }
-            values[name] = trimmed(part[part.index(after: equals)...])
+            let value = Self.trimmed(part[part.index(after: equals)...])
+            switch Self.trimmed(part[..<equals]) {
+            case "ts":
+                guard ts == nil else { return nil }
+                ts = String(value)
+
+            case "v1":
+                guard v1 == nil else { return nil }
+                v1 = String(value)
+
+            default: continue
+            }
         }
-        guard let ts = values["ts"], let v1 = values["v1"], !ts.isEmpty, !v1.isEmpty else { return nil }
+        guard let ts, let v1, !ts.isEmpty, !v1.isEmpty else { return nil }
         self.init(ts: ts, v1: v1)
     }
 
-    public var description: String { "ts=\(ts),v1=\(v1)" }
+    private static func trimmed(_ text: Substring) -> Substring {
+        var text = text.drop { $0 == " " }
+        while text.last == " " { text.removeLast() }
+        return text
+    }
+
+    public var description: String {
+        var text = "ts="
+        text.reserveCapacity(7 + ts.utf8.count + v1.utf8.count)
+        text += ts
+        text += ",v1="
+        text += v1
+        return text
+    }
 }
