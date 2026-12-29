@@ -42,16 +42,16 @@
             }
             await Self.record(
                 "MercadoPago.Path.V1.Orders.create(_:_:)",
-                within: { Benchmark.consume(try? await api.v1.orders.create(headers, request)) },
+                within: { do { Benchmark.consume(try await api.v1.orders.create(headers, request)) } catch {} },
                 {
-                    Benchmark.consume(try? await orders.create(headers, request))
+                    do { Benchmark.consume(try await orders.create(headers, request)) } catch {}
                 }
             )
             await Self.record(
                 "MercadoPago.Path.V1.Order.Transactions.create(_:_:)",
-                within: { Benchmark.consume(try? await api.v1.orders.transactions.create(orderId: "1", marks, added)) },
+                within: { do { Benchmark.consume(try await api.v1.orders.transactions.create(orderId: "1", marks, added)) } catch {} },
                 {
-                    Benchmark.consume(try? await transactions.create(marks, added))
+                    do { Benchmark.consume(try await transactions.create(marks, added)) } catch {}
                 }
             )
         }
@@ -72,16 +72,16 @@
             Self.record("MercadoPagoContracts.API.V1.Payments.Request.Create.customMirror", expected: 8) { Benchmark.consume(request.customMirror) }
             await Self.record(
                 "MercadoPago.Path.V1.Payments.create(_:_:)",
-                within: { Benchmark.consume(try? await api.v1.payments.create(headers, request)) },
+                within: { do { Benchmark.consume(try await api.v1.payments.create(headers, request)) } catch {} },
                 {
-                    Benchmark.consume(try? await payments.create(headers, request))
+                    do { Benchmark.consume(try await payments.create(headers, request)) } catch {}
                 }
             )
             await Self.record(
                 "MercadoPago.Path.V1.Payments.createReply(_:_:)",
-                within: { Benchmark.consume(try? await api.v1.payments.create(headers, request)) },
+                within: { do { Benchmark.consume(try await api.v1.payments.create(headers, request)) } catch {} },
                 {
-                    Benchmark.consume(try? await payments.createReply(headers, request))
+                    do { Benchmark.consume(try await payments.createReply(headers, request)) } catch {}
                 }
             )
         }
@@ -102,16 +102,16 @@
             }
             await Self.record(
                 "MercadoPago.Path.Preapproval.create(reason:payerEmail:autoRecurring:preapprovalPlanId:cardTokenId:backUrl:externalReference:status:)",
-                within: { Benchmark.consume(try? await api.preapproval.create(request)) },
+                within: { do { Benchmark.consume(try await api.preapproval.create(request)) } catch {} },
                 {
-                    Benchmark.consume(try? await subscriptions.create(reason: "Monthly", payerEmail: Self.mail, autoRecurring: Self.recurring))
+                    do { Benchmark.consume(try await subscriptions.create(reason: "Monthly", payerEmail: Self.mail, autoRecurring: Self.recurring)) } catch {}
                 }
             )
             await Self.record(
                 "MercadoPago.Path.V1.PaymentMethods.Installments.list(paymentMethodId:amount:issuerId:bin:)",
-                within: { Benchmark.consume(try? await api.v1.paymentMethods.installments.list(query)) },
+                within: { do { Benchmark.consume(try await api.v1.paymentMethods.installments.list(query)) } catch {} },
                 {
-                    Benchmark.consume(try? await installments.list(paymentMethodId: "visa", amount: Self.amount))
+                    do { Benchmark.consume(try await installments.list(paymentMethodId: "visa", amount: Self.amount)) } catch {}
                 }
             )
         }
