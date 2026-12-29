@@ -26,8 +26,8 @@
         func `Clients with a token and with a key`() {
             let network = Self.network
             let origin = MercadoPago.origin
-            let token = MercadoPago.AccessToken("token")
-            let key = MercadoPago.PublicKey("key")
+            let token = MercadoPago.Token("token")
+            let key = MercadoPago.Key("key")
             Self.record("MercadoPago.client(at:token:payouts:over:)", expected: 16) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try MercadoPago.client(at: origin, token: token, payouts: .test, over: network))

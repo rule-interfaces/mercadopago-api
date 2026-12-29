@@ -52,7 +52,7 @@
             }
         }
 
-        static let token = MercadoPago.AccessToken("APP_USR-token")
+        static let token = MercadoPago.Token("APP_USR-token")
         static let key = "0d5020ed-1af6-469c-ae06-c3bec19954bb"
         static let start = Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 0))
 

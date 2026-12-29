@@ -1,5 +1,5 @@
 extension MercadoPago {
-    @frozen public struct AccessToken: Hashable, Sendable {
+    @frozen public struct Token: Hashable, Sendable {
         public let text: String
 
         public init(_ text: String) {
@@ -8,14 +8,14 @@ extension MercadoPago {
     }
 }
 
-extension MercadoPago.AccessToken: CustomStringConvertible {
+extension MercadoPago.Token: CustomStringConvertible {
     public var description: String { "hidden" }
 }
 
-extension MercadoPago.AccessToken: CustomDebugStringConvertible {
+extension MercadoPago.Token: CustomDebugStringConvertible {
     public var debugDescription: String { description }
 }
 
-extension MercadoPago.AccessToken: CustomReflectable {
+extension MercadoPago.Token: CustomReflectable {
     public var customMirror: Mirror { Mirror(self, children: []) }
 }

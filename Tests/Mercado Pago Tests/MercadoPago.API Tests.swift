@@ -138,6 +138,6 @@ extension `MercadoPago.API Tests` {
         #expect(reply.expiresIn == 15_552_000)
         #expect(!"\(reply)".contains("APP_USR"))
         #expect(!"\(try Self.card("1"))".contains("YOUR_ACCESS_TOKEN"))
-        #expect(!"\(MercadoPago.AccessToken("secret"))".contains("secret"))
+        #expect(!"\(MercadoPago.Token("secret"))".contains("secret"))
     }
 }

@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension MercadoPago {
-    @frozen public struct PublicKey: Hashable, Sendable {
+    @frozen public struct Key: Hashable, Sendable {
         public let text: String
 
         public init(_ text: String) {
@@ -10,6 +10,6 @@ extension MercadoPago {
     }
 }
 
-extension MercadoPago.PublicKey {
+extension MercadoPago.Key {
     public static var field: IETF.RFC.`9110`.Field.Name { .init(unchecked: "X-Public-Key") }
 }

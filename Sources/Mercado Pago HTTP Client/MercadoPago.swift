@@ -18,7 +18,7 @@
 
         public static func client(
             at origin: IETF.RFC.`3986`.URI = MercadoPago.origin,
-            token: MercadoPago.AccessToken,
+            token: MercadoPago.Token,
             payouts: MercadoPago.Payouts? = nil,
             over client: HTTP.Client
         ) throws(IETF.RFC.`9110`.Field.Error) -> HTTP.Client {
@@ -27,10 +27,10 @@
 
         public static func client(
             at origin: IETF.RFC.`3986`.URI = MercadoPago.origin,
-            key: MercadoPago.PublicKey,
+            key: MercadoPago.Key,
             over client: HTTP.Client
         ) throws(IETF.RFC.`9110`.Field.Error) -> HTTP.Client {
-            client.origin(origin).header(HTTP.Field(name: MercadoPago.PublicKey.field, value: try .init(key.text)))
+            client.origin(origin).header(HTTP.Field(name: MercadoPago.Key.field, value: try .init(key.text)))
         }
 
         public static func client<Store>(
