@@ -6,7 +6,7 @@ public import Interface
 public import JSON
 public import JSON_Decimal
 public import JSON_Macros
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPagoContracts.API.Point.IntegrationApi.Devices {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

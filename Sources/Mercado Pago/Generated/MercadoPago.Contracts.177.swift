@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_3986
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.Oauth {
     public struct Token: Sendable {

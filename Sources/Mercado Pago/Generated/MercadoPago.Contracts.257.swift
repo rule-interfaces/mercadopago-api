@@ -1,4 +1,4 @@
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.User.Stores {
     public struct Search: Sendable {

@@ -1,7 +1,7 @@
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.PostPurchase.V1.Claim {
     public struct Attachments: Sendable {

@@ -1,6 +1,6 @@
 public import JSON
 public import JSON_Decimal
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.Point.IntegrationApi.Device {
     public struct Refund: Sendable {

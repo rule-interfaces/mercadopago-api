@@ -4,7 +4,7 @@ import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPagoContracts.API.Mpmobile.Instore {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

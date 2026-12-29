@@ -10,7 +10,7 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPagoContracts.API.V2.WalletConnect {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

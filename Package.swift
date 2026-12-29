@@ -58,7 +58,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "MercadoPago Types",
+            name: "Mercado Pago Types",
             dependencies: [
                 .product(name: "Decimal", package: "decimal"),
                 .product(name: "Email", package: "email"),
@@ -83,7 +83,7 @@ let package = Package(
         .target(
             name: "Mercado Pago",
             dependencies: [
-                .target(name: "MercadoPago Types"),
+                .target(name: "Mercado Pago Types"),
                 .product(name: "Decimal", package: "decimal"),
                 .product(name: "Email", package: "email"),
                 .product(name: "Email JSON", package: "email"),

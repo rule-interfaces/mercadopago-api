@@ -1,4 +1,4 @@
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 public enum MercadoPagoContracts {}
 

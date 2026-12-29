@@ -1,4 +1,4 @@
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.PostPurchase.V1.Claim.Actions {
     public struct SendMessage: Sendable {

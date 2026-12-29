@@ -1,6 +1,6 @@
 public import Coder
 public import Email
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.V1.Account.SettlementReport {
     public struct Config: Sendable {

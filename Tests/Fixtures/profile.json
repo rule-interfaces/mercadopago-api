@@ -1,6 +1,7 @@
 {
   "namespace": "MercadoPago",
   "module": "Mercado Pago",
+  "typesModule": "Mercado Pago Types",
   "records": [
     "WebhookNotification"
   ],

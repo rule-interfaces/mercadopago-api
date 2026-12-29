@@ -3,7 +3,7 @@
     import Coder
     import Decimal
     import Email
-    import MercadoPago_Types
+    import Mercado_Pago_Types
     import Testing
 
     extension Allocations {

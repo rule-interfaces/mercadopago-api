@@ -1,5 +1,5 @@
 public import JSON
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.V1.TransactionIntents {
     public struct Process: Sendable {

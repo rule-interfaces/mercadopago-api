@@ -1,7 +1,7 @@
 public import Coder
 public import Email
 public import IETF_RFC_3986
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path {
     public struct Preapproval: Sendable {

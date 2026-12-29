@@ -1,5 +1,5 @@
 public import JSON
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.Instore.Qr.Seller.User.ExternalStore.ExternalPos {
     public struct Orders: Sendable {

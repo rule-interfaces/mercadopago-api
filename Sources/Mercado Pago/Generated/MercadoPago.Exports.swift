@@ -5,4 +5,4 @@
 @_exported public import IETF_RFC_9110
 @_exported public import IETF_RFC_9562
 @_exported public import JSON_IETF_RFC_9562
-@_exported public import MercadoPago_Types
+@_exported public import Mercado_Pago_Types

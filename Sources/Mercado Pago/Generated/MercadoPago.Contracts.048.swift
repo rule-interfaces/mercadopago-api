@@ -11,7 +11,7 @@ public import Interface
 public import JSON
 import JSON_IETF_RFC_3986
 public import JSON_Macros
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPagoContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

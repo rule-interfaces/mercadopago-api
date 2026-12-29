@@ -3,7 +3,7 @@ public import IETF_RFC_3339
 public import IETF_RFC_3986
 public import JSON
 public import JSON_Decimal
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.Checkout {
     public struct Preference: Sendable {

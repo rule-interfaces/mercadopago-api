@@ -1,7 +1,7 @@
 public import Coder
 public import IETF_RFC_3986
 public import JSON
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path {
     public struct MerchantOrders: Sendable {

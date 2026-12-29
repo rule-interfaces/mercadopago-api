@@ -1,6 +1,6 @@
 public import Coder
 public import Decimal
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.V1.PaymentMethods {
     public struct Installments: Sendable {

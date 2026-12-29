@@ -1,5 +1,5 @@
 public import Byte
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.PostPurchase.V1.Claim.Attachment {
     public struct Download: Sendable {

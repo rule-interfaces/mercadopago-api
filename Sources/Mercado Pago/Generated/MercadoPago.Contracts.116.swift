@@ -1,6 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.V1 {
     public struct Payments: Sendable {

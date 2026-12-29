@@ -1,7 +1,7 @@
 public import Coder
 public import Decimal
 public import Email
-public import MercadoPago_Types
+public import Mercado_Pago_Types
 
 extension MercadoPago.Path.Preapproval {
     public struct Search: Sendable {
