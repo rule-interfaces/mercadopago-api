@@ -150,6 +150,24 @@
             #expect(calls.map { Self.values("Authorization", of: $0) } == [["Bearer APP_USR-1"], ["Bearer APP_USR-2"]])
         }
 
+        @Test(arguments: [IETF.RFC.`9110`.Method.get, .post])
+        func `a call whose address is at another host goes without the token`(method: IETF.RFC.`9110`.Method) async throws {
+            let desk = Desk()
+            let client = try OAuth.Client(.init("app"), authentication: .post(OAuth.Hidden(.init("secret"))))
+            let credential = OAuth.Credential(
+                grantedBy: try MercadoPago.server(over: desk.network, wall: Self.start),
+                to: client,
+                in: OAuth.Store.Memory()
+            )
+            let elsewhere = IETF.RFC.`3986`.URI(unchecked: "https://files.example.com/a")
+            let reaching = MercadoPago.client(credential: credential, over: desk.network).reaching(elsewhere)
+            _ = try await reaching.send(HTTP.Router.Request(method: method, target: .resource(elsewhere)))
+            let asked = await desk.asked
+
+            #expect(asked.map(\.target.reference) == [elsewhere.value])
+            #expect(Self.values("Authorization", of: asked.first) == [])
+        }
+
         @Test
         func `a token is asked for with the client in the body, and a refresh keeps the newest refresh token`() async throws {
             let desk = Desk()

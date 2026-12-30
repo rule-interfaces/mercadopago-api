@@ -72,17 +72,19 @@
         }
 
         private static func once<Store>(by credential: OAuth.Credential<Store>, over client: HTTP.Client) -> HTTP.Client {
-            let renewing = client.authorized(by: credential)
-            return HTTP.Client(
-                send: { request throws(HTTP.Client.Error) in
-                    guard request.method != .get else { return try await renewing.send(request) }
-                    return try await client.send(try await Self.authorized(request, by: credential))
-                },
-                streaming: HTTP.Client.Streaming { request throws(HTTP.Client.Error) in
-                    guard request.method != .get else { return try await renewing.stream(request) }
-                    return try await client.stream(try await Self.authorized(request, by: credential))
-                }
-            )
+            client.authorized(wrapping: { client in
+                let renewing = client.authorized(by: credential)
+                return HTTP.Client(
+                    send: { request throws(HTTP.Client.Error) in
+                        guard request.method != .get else { return try await renewing.send(request) }
+                        return try await client.send(try await Self.authorized(request, by: credential))
+                    },
+                    streaming: HTTP.Client.Streaming { request throws(HTTP.Client.Error) in
+                        guard request.method != .get else { return try await renewing.stream(request) }
+                        return try await client.stream(try await Self.authorized(request, by: credential))
+                    }
+                )
+            })
         }
 
         private static func authorized<Store>(
