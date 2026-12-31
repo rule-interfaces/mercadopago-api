@@ -484,6 +484,6 @@ How it is used:
 - **Notifications**: `MercadoPago.Webhook.Signature.moment(of:id:request:secret:)` checks `x-signature` in constant time and gives its time, so that you can refuse an old one. Mercado Pago tries again for up to 24 hours. The body is a `MercadoPago.WebhookNotification`.
 - **Too many requests** (429) are the failure `limited`, with the seconds to wait where Mercado Pago states them.
 
-The package is made from Mercado Pago's own OpenAPI description, `spec3.yaml` of https://github.com/mercadopago/openapi, which `Tests/Fixtures/openapi.yaml` holds unchanged under its own licence, Apache 2.0. Our licences cover only what we add. `Tests/Fixtures/NOTICE.md` gives its commit, the sources of what the package adds, and each place where the package differs from it. This package is independent of Mercado Pago.
+The package is made from Mercado Pago's own OpenAPI description, `spec3.yaml` of https://github.com/mercadopago/openapi, which `Tests/Fixtures/openapi.yaml` holds unchanged under its own licence, Apache 2.0. Our licences cover only what we add. `Tests/Fixtures/NOTICE.md` gives the sources of what the package adds, and each place where the package differs from it. This package is independent of Mercado Pago.
 
 `swift run --traits Generator "Mercado Pago Generator" generate --description Tests/Fixtures/openapi.yaml` writes the generated code again, and `coverage` in the place of `generate` lists what is missing.

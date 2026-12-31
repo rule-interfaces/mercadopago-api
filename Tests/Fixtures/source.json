@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/mercadopago/openapi/main/spec3.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/mercadopago/openapi/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

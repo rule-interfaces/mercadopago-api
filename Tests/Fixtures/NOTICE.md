@@ -2,12 +2,9 @@
 
 ## The description
 
-- File: `openapi.yaml`, which is `spec3.yaml` of https://github.com/mercadopago/openapi, unchanged
-- Commit: 4bf7b8751434d29f5a1d9a2dfe498c69ce50d3cb of 2 September 2026, the newest on 28 December 2026
-- SHA-256: 893ec14bfd912dd377626fa0b4a4e9896afc2fbfb8f67fd6293502d39d0f6d46
-- Licence: Apache 2.0, stated in the file (`info.license`) and in the repository; its text stands beside the file, unchanged, as `LICENSE`. That repository has no NOTICE file.
-
-It counts 143 operations on 109 paths, 99 schemas and 7 operations marked as deprecated.
+- File: `openapi.yaml`, which is `spec3.yaml` of https://github.com/mercadopago/openapi on `main`, unchanged
+- The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made.
+- Licence: Apache 2.0, stated in the file (`info.license`) and in the repository; its text stands beside the file, unchanged, as `LICENSE`, and the update stops when that text changes. That repository had no NOTICE file on 28 December 2026.
 
 The licences of this repository, AGPL 3.0 only and the commercial licence, cover only what this repository adds, not this file. This package is independent of Mercado Pago and not affiliated with it.
 
