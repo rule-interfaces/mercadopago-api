@@ -58,4 +58,19 @@ extension `MercadoPago.Webhook.Signature Tests` {
         #expect(notification.type == .payment)
         #expect(notification.data.id == "1234567890")
     }
+
+    @Test
+    func `the signature is read from its own header`() {
+        #expect(MercadoPago.Webhook.Signature.field.description == "x-signature")
+    }
+
+    @Test
+    func `neither the access token nor the webhook secret is shown when printed or reflected`() {
+        let token = MercadoPago.Token("APP_USR-token")
+
+        #expect([Swift::String(describing: token), Swift::String(reflecting: token)] == ["hidden", "hidden"])
+        #expect([Swift::String(describing: Self.secret), Swift::String(reflecting: Self.secret)] == ["hidden", "hidden"])
+        #expect(Mirror(reflecting: token).children.isEmpty)
+        #expect(Mirror(reflecting: Self.secret).children.isEmpty)
+    }
 }

@@ -189,6 +189,40 @@
             #expect(asked.allSatisfy { $0.contains("client_id=app") && $0.contains("client_secret=secret") })
         }
 
+        @Test(arguments: [IETF.RFC.`9110`.Method.get, .post])
+        func `a streamed call takes the token as a call that is read whole does`(method: IETF.RFC.`9110`.Method) async throws {
+            let desk = Desk()
+            let client = try OAuth.Client(.init("app"), authentication: .post(OAuth.Hidden(.init("secret"))))
+            let credential = OAuth.Credential(
+                grantedBy: try MercadoPago.server(over: desk.network, wall: Self.start),
+                to: client,
+                in: OAuth.Store.Memory()
+            )
+            let payment = IETF.RFC.`3986`.URI(unchecked: "https://api.mercadopago.com/v1/payments/1")
+            _ = try await MercadoPago.client(credential: credential, over: desk.network)
+                .stream(HTTP.Router.Request(method: method, target: .resource(payment)))
+            let asked = await desk.asked
+
+            #expect(asked.last?.target.reference == payment.value)
+            #expect(Self.values("Authorization", of: asked.last) == ["Bearer APP_USR-1"])
+        }
+
+        @Test
+        func `a call that does not reach Mercado Pago is unreachable`() async throws {
+            let network = HTTP.Client { _ throws(HTTP.Client.Error) in throw .unreachable }
+            let path = Self.path(try MercadoPago.client(token: Self.token, over: network))
+
+            await #expect(throws: MercadoPago.Failure.unreachable) { _ = try await path.v1.payment(1).get() }
+        }
+
+        @Test
+        func `an answer that is not what the call gives is unreadable`() async throws {
+            let network = HTTP.Client.answered { _ in .init(status: .ok, content: Desk.bytes("<html>")) }
+            let path = Self.path(try MercadoPago.client(token: Self.token, over: network))
+
+            await #expect(throws: MercadoPago.Failure.unreadable) { _ = try await path.v1.payment(1).get() }
+        }
+
         @Test
         func `a seller is sent to Mercado Pago's page with the platform and a state`() throws {
             let server = try MercadoPago.server(over: Desk().network, wall: Self.start)
