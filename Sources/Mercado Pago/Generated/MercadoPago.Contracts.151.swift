@@ -27,10 +27,14 @@ extension MercadoPago.Path.V1.Order {
     }
 
     public func refund(
-        _ headers: MercadoPagoContracts.API.V1.Orders.Request.RefundHeaders,
-        _ request: MercadoPagoContracts.API.V1.Orders.Request.Refund
+        xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        transactions: [MercadoPagoContracts.API.V1.Orders.Request.Refund.Transactions]? = nil
     ) async throws(MercadoPago.Failure) -> MercadoPagoContracts.API.V1.Orders.Reply.Refund {
-        try await self.contract.v1.orders.refund(orderId: self.orderId, headers, request)
+        try await self.contract.v1.orders.refund(
+            orderId: self.orderId,
+            MercadoPagoContracts.API.V1.Orders.Request.RefundHeaders(xIdempotencyKey: xIdempotencyKey),
+            MercadoPagoContracts.API.V1.Orders.Request.Refund(transactions: transactions)
+        )
     }
 
     public func get() async throws(MercadoPago.Failure) -> MercadoPago.Order { try await self.contract.v1.orders.get(orderId: self.orderId) }

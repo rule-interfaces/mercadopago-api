@@ -12,24 +12,27 @@ extension MercadoPago.Path.V2.WalletConnect {
 }
 
 extension MercadoPago.Path.V2.WalletConnect.Agreement {
-    public func get(
-        _ query: MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.GetQuery,
-        _ headers: MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.GetHeaders
-    ) async throws(MercadoPago.Failure) -> MercadoPagoContracts.API.V2.WalletConnect.Agreements.Reply.Get {
-        try await self.contract.v2.walletConnect.agreements.get(agreementId: self.agreementId, query, headers)
+    public func get(clientId: String? = nil, xPlatformId: String? = nil) async throws(MercadoPago.Failure) -> MercadoPagoContracts.API.V2.WalletConnect.Agreements.Reply.Get {
+        try await self.contract.v2.walletConnect.agreements.get(
+            agreementId: self.agreementId,
+            MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.GetQuery(clientId: clientId),
+            MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.GetHeaders(xPlatformId: xPlatformId)
+        )
     }
 
-    public func delete(
-        _ query: MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.DeleteQuery,
-        _ headers: MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.DeleteHeaders
-    ) async throws(MercadoPago.Failure) {
-        try await self.contract.v2.walletConnect.agreements.delete(agreementId: self.agreementId, query, headers)
+    public func delete(clientId: String? = nil, xPlatformId: String? = nil) async throws(MercadoPago.Failure) {
+        try await self.contract.v2.walletConnect.agreements.delete(
+            agreementId: self.agreementId,
+            MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.DeleteQuery(clientId: clientId),
+            MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.DeleteHeaders(xPlatformId: xPlatformId)
+        )
     }
 
-    public func payerToken(
-        _ headers: MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.PayerTokenHeaders,
-        _ request: MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.PayerToken
-    ) async throws(MercadoPago.Failure) -> MercadoPagoContracts.API.V2.WalletConnect.Agreements.Reply.PayerToken {
-        try await self.contract.v2.walletConnect.agreements.payerToken(agreementId: self.agreementId, headers, request)
+    public func payerToken(code: String? = nil, xPlatformId: String? = nil) async throws(MercadoPago.Failure) -> MercadoPagoContracts.API.V2.WalletConnect.Agreements.Reply.PayerToken {
+        try await self.contract.v2.walletConnect.agreements.payerToken(
+            agreementId: self.agreementId,
+            MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.PayerTokenHeaders(xPlatformId: xPlatformId),
+            MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request.PayerToken(code: code)
+        )
     }
 }

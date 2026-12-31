@@ -1,3 +1,5 @@
+public import Coder
+public import IETF_RFC_9562
 public import Mercado_Pago_Types
 
 extension MercadoPago.Path.V1.Order {
@@ -13,9 +15,13 @@ extension MercadoPago.Path.V1.Order {
 
 extension MercadoPago.Path.V1.Order.Transactions {
     public func create(
-        _ headers: MercadoPagoContracts.API.V1.Orders.Transactions.Request.CreateHeaders,
-        _ request: MercadoPagoContracts.API.V1.Orders.Transactions.Request.Create
+        payments: [MercadoPago.OrderPayment],
+        xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     ) async throws(MercadoPago.Failure) -> MercadoPagoContracts.API.V1.Orders.Transactions.Reply.Create {
-        try await self.contract.v1.orders.transactions.create(orderId: self.orderId, headers, request)
+        try await self.contract.v1.orders.transactions.create(
+            orderId: self.orderId,
+            MercadoPagoContracts.API.V1.Orders.Transactions.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            MercadoPagoContracts.API.V1.Orders.Transactions.Request.Create(payments: payments)
+        )
     }
 }

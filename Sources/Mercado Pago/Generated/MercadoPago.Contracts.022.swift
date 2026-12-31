@@ -45,7 +45,7 @@ extension MercadoPagoContracts.API.V1.Payouts {
 }
 
 extension MercadoPagoContracts.API.V1.Payouts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {

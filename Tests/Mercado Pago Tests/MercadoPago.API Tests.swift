@@ -49,14 +49,12 @@ extension `MercadoPago.API Tests` {
             })
         )
         let order = try await api.v1.orders.create(
-            .init(xIdempotencyKey: .init(text: Self.key)),
-            .init(
-                totalAmount: .init(text: "100.00"),
-                payer: .init(email: .init(text: "customer@example.com")),
-                transactions: .init(payments: [
-                    .init(amount: .init(text: "100.00"), paymentMethod: .init(id: "pix", type: .bankTransfer), expirationTime: "P1D")
-                ])
-            )
+            totalAmount: .init(text: "100.00"),
+            payer: .init(email: .init(text: "customer@example.com")),
+            xIdempotencyKey: .init(text: Self.key),
+            transactions: .init(payments: [
+                .init(amount: .init(text: "100.00"), paymentMethod: .init(id: "pix", type: .bankTransfer), expirationTime: "P1D")
+            ])
         )
 
         #expect(order.status == .processed)
@@ -104,7 +102,7 @@ extension `MercadoPago.API Tests` {
 
     @Test
     func `a payout gives the reply the description leaves out`() async throws {
-        let reply = try await Self.answering(.created, #"{"id":"PO-1"}"#).v1.payouts.create(.init(xIdempotencyKey: .init(text: Self.key)), .init())
+        let reply = try await Self.answering(.created, #"{"id":"PO-1"}"#).v1.payouts.create(xIdempotencyKey: .init(text: Self.key))
 
         #expect(reply["id"] == .string("PO-1"))
     }

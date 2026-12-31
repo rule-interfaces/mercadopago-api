@@ -43,7 +43,7 @@ extension MercadoPagoContracts.API.V2.WalletConnect.Discounts {
 }
 
 extension MercadoPagoContracts.API.V2.WalletConnect.Discounts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xPayerToken: String
 
         public init(xPayerToken: String) {

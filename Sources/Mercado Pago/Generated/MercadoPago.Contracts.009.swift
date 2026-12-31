@@ -79,7 +79,7 @@ extension MercadoPagoContracts.API.V1.Orders.Transactions {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Transactions.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
@@ -100,7 +100,7 @@ extension MercadoPagoContracts.API.V1.Orders.Transactions.Request {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Transactions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {

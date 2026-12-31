@@ -1,3 +1,5 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
 public import Mercado_Pago_Types
 
@@ -12,7 +14,14 @@ extension MercadoPago.Path.V1 {
 }
 
 extension MercadoPago.Path.V1.Payouts {
-    public func create(_ headers: MercadoPagoContracts.API.V1.Payouts.Request.CreateHeaders, _ request: MercadoPagoContracts.API.V1.Payouts.Request.Create) async throws(MercadoPago.Failure) -> JSON {
-        try await self.contract.v1.payouts.create(headers, request)
+    public func create(
+        xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        externalReference: String? = nil,
+        transactions: [MercadoPagoContracts.API.V1.Payouts.Request.Create.Transactions]? = nil
+    ) async throws(MercadoPago.Failure) -> JSON {
+        try await self.contract.v1.payouts.create(
+            MercadoPagoContracts.API.V1.Payouts.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            MercadoPagoContracts.API.V1.Payouts.Request.Create(externalReference: externalReference, transactions: transactions)
+        )
     }
 }

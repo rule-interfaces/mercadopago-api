@@ -1,3 +1,7 @@
+public import Coder
+public import IETF_RFC_9562
+public import JSON
+public import JSON_Decimal
 public import Mercado_Pago_Types
 
 extension MercadoPago.Path.V1.Payment {
@@ -14,10 +18,11 @@ extension MercadoPago.Path.V1.Payment {
 extension MercadoPago.Path.V1.Payment.Refunds {
     public func list() async throws(MercadoPago.Failure) -> [MercadoPago.Refund] { try await self.contract.v1.payments.refunds.list(id: self.id) }
 
-    public func create(
-        _ headers: MercadoPagoContracts.API.V1.Payments.Refunds.Request.CreateHeaders,
-        _ request: MercadoPagoContracts.API.V1.Payments.Refunds.Request.Create
-    ) async throws(MercadoPago.Failure) -> MercadoPago.Refund {
-        try await self.contract.v1.payments.refunds.create(id: self.id, headers, request)
+    public func create(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, amount: JSON.Decimal? = nil) async throws(MercadoPago.Failure) -> MercadoPago.Refund {
+        try await self.contract.v1.payments.refunds.create(
+            id: self.id,
+            MercadoPagoContracts.API.V1.Payments.Refunds.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            MercadoPagoContracts.API.V1.Payments.Refunds.Request.Create(amount: amount)
+        )
     }
 }

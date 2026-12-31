@@ -73,7 +73,7 @@ extension MercadoPagoContracts.API.V1.Payments.Refunds {
 }
 
 extension MercadoPagoContracts.API.V1.Payments.Refunds.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {

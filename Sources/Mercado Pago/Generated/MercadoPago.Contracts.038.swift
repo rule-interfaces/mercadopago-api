@@ -68,7 +68,7 @@ extension MercadoPagoContracts.API.V1.AdvancedPayments {
 }
 
 extension MercadoPagoContracts.API.V1.AdvancedPayments.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var xMeliSessionId: String?
 

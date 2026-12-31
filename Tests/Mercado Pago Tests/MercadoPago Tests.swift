@@ -68,8 +68,9 @@
 
         static func pay(_ path: MercadoPago.Path) async throws {
             _ = try await path.v1.payouts.create(
-                .init(xIdempotencyKey: .init(text: Self.key)),
-                .init(externalReference: "PAYOUT-001", transactions: [.init(amount: try .init(text: "100.50"), currencyId: .ars)])
+                xIdempotencyKey: .init(text: Self.key),
+                externalReference: "PAYOUT-001",
+                transactions: [.init(amount: try .init(text: "100.50"), currencyId: .ars)]
             )
         }
 

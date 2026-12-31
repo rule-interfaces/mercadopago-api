@@ -113,7 +113,7 @@ extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
 }
 
 extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xPlatformId: String?
 
         public init(xPlatformId: String? = nil) {
@@ -157,7 +157,7 @@ extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
 }
 
 extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xPlatformId: String?
 
         public init(xPlatformId: String? = nil) {
@@ -179,7 +179,7 @@ extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
 }
 
 extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xPlatformId: String?
 
         public init(xPlatformId: String? = nil) {
@@ -189,7 +189,7 @@ extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
 }
 
 extension MercadoPagoContracts.API.V2.WalletConnect.Agreements.Request {
-    public struct PayerTokenHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PayerTokenHeaders: Hashable, HTTP.Header.Record {
         public var xPlatformId: String?
 
         public init(xPlatformId: String? = nil) {

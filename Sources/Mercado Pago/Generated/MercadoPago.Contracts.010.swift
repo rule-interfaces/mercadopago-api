@@ -156,7 +156,7 @@ extension MercadoPagoContracts.API.V1.Orders.Request {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
@@ -245,7 +245,7 @@ extension MercadoPagoContracts.API.V1.Orders.Request {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Request {
-    public struct CancelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
@@ -255,7 +255,7 @@ extension MercadoPagoContracts.API.V1.Orders.Request {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Request {
-    public struct ProcessHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ProcessHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
@@ -265,7 +265,7 @@ extension MercadoPagoContracts.API.V1.Orders.Request {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Request {
-    public struct CaptureHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CaptureHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
@@ -275,7 +275,7 @@ extension MercadoPagoContracts.API.V1.Orders.Request {
 }
 
 extension MercadoPagoContracts.API.V1.Orders.Request {
-    public struct RefundHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefundHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
         public init(xIdempotencyKey: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
