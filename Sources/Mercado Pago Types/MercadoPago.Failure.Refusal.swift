@@ -53,6 +53,6 @@ extension MercadoPago.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        buffer.content = JSON.Encode.encode(explanation.value).map(Byte.init(bitPattern:))
+        buffer.content = JSON.Encode.encode(explanation.value)
     }
 }
