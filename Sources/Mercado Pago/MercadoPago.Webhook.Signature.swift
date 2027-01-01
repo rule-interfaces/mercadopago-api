@@ -4,7 +4,7 @@ import NIST_FIPS_180
 public import Time
 
 extension MercadoPago.Webhook {
-    @frozen public struct Signature: Hashable, Sendable {
+    @frozen public struct Signature: Hashable {
         public let ts: String
         public let v1: String
 

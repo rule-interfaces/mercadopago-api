@@ -1,5 +1,5 @@
 extension MercadoPago.Webhook {
-    @frozen public struct Secret: Hashable, Sendable {
+    @frozen public struct Secret: Hashable {
         public let text: String
 
         public init(_ text: String) {

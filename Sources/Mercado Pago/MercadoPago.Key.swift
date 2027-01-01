@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension MercadoPago {
-    @frozen public struct Key: Hashable, Sendable {
+    @frozen public struct Key: Hashable {
         public let text: String
 
         public init(_ text: String) {
