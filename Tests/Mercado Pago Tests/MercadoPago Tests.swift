@@ -38,7 +38,7 @@
                 )
             }
 
-            static func bytes(_ text: Swift.String) -> [Byte] { text.utf8.map(Byte.init(bitPattern:)) }
+            static func bytes(_ text: Swift.String) -> [Byte] { [Byte](utf8: text) }
 
             nonisolated var network: HTTP.Client { HTTP.Client.answered { request in await self.answer(request) } }
         }
@@ -63,7 +63,7 @@
         }
 
         static func text(_ request: HTTP.Router.Request?) -> Swift.String {
-            Swift::String(decoding: (request?.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request?.content ?? [], as: UTF8.self)
         }
 
         static func pay(_ path: MercadoPago.Path) async throws {

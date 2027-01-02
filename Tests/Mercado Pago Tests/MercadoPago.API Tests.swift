@@ -17,9 +17,9 @@ import Testing
 extension `MercadoPago.API Tests` {
     static let key = "0d5020ed-1af6-469c-ae06-c3bec19954bb"
 
-    static func bytes(_ text: Swift.String) -> [Byte] { text.utf8.map(Byte.init(bitPattern:)) }
+    static func bytes(_ text: Swift.String) -> [Byte] { [Byte](utf8: text) }
 
-    static func text(_ content: [Byte]?) -> Swift.String { Swift::String(decoding: (content ?? []).map(\.bitPattern), as: UTF8.self) }
+    static func text(_ content: [Byte]?) -> Swift.String { Swift::String(decoding: content ?? [], as: UTF8.self) }
 
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String) -> MercadoPago.Path {
         MercadoPago.Path(MercadoPago.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: Self.bytes(body)) }))

@@ -10,7 +10,7 @@ extension `MercadoPago.API.Laws Tests` {
         let call: MercadoPago.API.Call = .v1(.orders(.get(.init(orderId: "01JG28GRB9NYTG6VVS3R5N58YT"))))
         let api = MercadoPago.API(sending: { request in
             guard request.target.reference == "/v1/orders/01JG28GRB9NYTG6VVS3R5N58YT" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"total_amount":"100.00"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"total_amount":"100.00"}"#))
         })
 
         #expect(try MercadoPago.API.router.request(for: call).target.reference == "/v1/orders/01JG28GRB9NYTG6VVS3R5N58YT")

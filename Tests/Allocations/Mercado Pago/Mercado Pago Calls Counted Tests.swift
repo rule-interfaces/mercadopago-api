@@ -12,7 +12,7 @@
     import Testing
 
     extension Allocations {
-        private static let answering = MercadoPago.API(sending: { _ in HTTP.Router.Response(status: .ok, headers: [], content: "{}".utf8.map { Byte($0) }) })
+        private static let answering = MercadoPago.API(sending: { _ in HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{}")) })
         private static let key = Coder.Text<IETF.RFC.`9562`.UUID>(text: "0d5020ed-1af6-469c-ae06-c3bec19954bb")
         private static let mail = Coder.Text<Email.Address>(text: "customer@example.com")
         private static let amount = Coder.Text<Decimal.Format128>(text: "100.00")

@@ -10,7 +10,7 @@ import Testing
 
 extension `MercadoPago.Failure.Refusal Tests` {
     static func read(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String, headers: IETF.RFC.`9110`.Message.Headers = []) throws -> MercadoPago.Failure {
-        var response = HTTP.Router.Response(status: status, headers: headers, content: body.utf8.map(Byte.init(bitPattern:)))
+        var response = HTTP.Router.Response(status: status, headers: headers, content: [Byte](utf8: body))
         return try MercadoPago.Failure.refusal.parse(&response)
     }
 
